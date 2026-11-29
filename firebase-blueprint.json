@@ -1,0 +1,176 @@
+{
+  "entities": {
+    "Category": {
+      "title": "Category",
+      "description": "A numbered jewellery collection category managed by the store owner.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 2, "maxLength": 32, "pattern": "^CAT-[0-9]{2,4}$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "description": { "type": "string", "maxLength": 400 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "iconKey": { "type": "string", "enum": ["temple", "kundan", "ranihaar", "choker", "bangles", "ad", "necklace", "earrings", "rings", "mangalsutra", "pendants"] },
+        "sortOrder": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "code", "name", "slug", "imageUrl", "iconKey", "sortOrder", "active"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "An imitation jewellery product with permanent ID, 3 ordered photograph slots, and owner-controlled pricing.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 3, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 3, "maxLength": 64, "pattern": "^CAT-[0-9]{2,4}-P[0-9]{3,5}$" },
+        "name": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "categoryId": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryCode": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "categoryName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "price": { "type": "number" },
+        "description": { "type": "string", "maxLength": 1500 },
+        "studioImage": { "type": "string", "maxLength": 1000 },
+        "modelImage": { "type": "string", "maxLength": 1000 },
+        "realImage": { "type": "string", "maxLength": 1000 },
+        "specifications": { "type": "object" },
+        "stock": { "type": "number" },
+        "isBestSeller": { "type": "boolean" },
+        "isNewArrival": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "code", "name", "categoryId", "categoryCode", "categoryName", "description", "isBestSeller", "isNewArrival", "active", "sortOrder"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer testimonial awaiting or approved by the store owner.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "maxLength": 64 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 5, "maxLength": 800 },
+        "approved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "customerName", "rating", "comment", "approved"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Global storefront configuration including logo, announcements, hero videos/images, promotional banners, social links, policies, and coupon rules.",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "maxLength": 120 },
+        "logoUrl": { "type": "string", "maxLength": 1000 },
+        "instagramHandle": { "type": "string", "maxLength": 100 },
+        "facebookHandle": { "type": "string", "maxLength": 100 },
+        "whatsappNumber": { "type": "string", "maxLength": 20 },
+        "email": { "type": "string", "maxLength": 120 },
+        "announcements": { "type": "array" },
+        "heroVideos": { "type": "array" },
+        "heroImages": { "type": "array" },
+        "banners": { "type": "array" },
+        "luxuryVideoIndex": { "type": "number" },
+        "footerVideoIndex": { "type": "number" },
+        "policies": { "type": "object" },
+        "couponConfig": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["brandName", "facebookHandle", "whatsappNumber", "email"]
+    },
+    "OrderIntent": {
+      "title": "OrderIntent",
+      "description": "WhatsApp order checkout summary recorded for owner reference. Contains customer PII restricted exclusively to admins.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "mobileNumber": { "type": "string", "minLength": 10, "maxLength": 15, "pattern": "^[0-9+\\-\\s]{10,15}$" },
+        "address": { "type": "string", "minLength": 5, "maxLength": 500 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "state": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "pinCode": { "type": "string", "minLength": 6, "maxLength": 6, "pattern": "^[0-9]{6}$" },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "couponCode": { "type": "string", "maxLength": 40 },
+        "discountAmount": { "type": "number" },
+        "finalAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["whatsapp_initiated", "confirmed", "dispatched", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "customerName", "mobileNumber", "address", "city", "state", "pinCode", "items", "subtotal", "discountAmount", "finalAmount", "status"]
+    },
+    "UserCartItem": {
+      "title": "UserCartItem",
+      "description": "Authenticated user's persisted shopping cart item.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "quantity": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "quantity"]
+    },
+    "UserWishlistItem": {
+      "title": "UserWishlistItem",
+      "description": "Authenticated user's persisted wishlist product entry.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Store owner / administrator role record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin"] }
+      },
+      "required": ["uid", "email", "role"]
+    }
+  },
+  "firestore": {
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Publicly readable jewellery categories; writable only by verified admins."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable jewellery product catalogue; writable only by verified admins."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Customer reviews; public can read approved reviews and submit unapproved reviews; admins moderate all."
+    },
+    "/storeSettings/{docId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Storefront branding, media slots, social links, policies, and coupon rules; public read, admin write."
+    },
+    "/orderIntents/{orderId}": {
+      "schema": { "$ref": "#/entities/OrderIntent" },
+      "description": "WhatsApp order intents containing customer PII; public create with strict schema, admin-only read/update/delete."
+    },
+    "/users/{userId}/cart/{itemId}": {
+      "schema": { "$ref": "#/entities/UserCartItem" },
+      "description": "Private user shopping cart subcollection restricted to the owning authenticated user."
+    },
+    "/users/{userId}/wishlist/{itemId}": {
+      "schema": { "$ref": "#/entities/UserWishlistItem" },
+      "description": "Private user wishlist subcollection restricted to the owning authenticated user."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role registry; readable by self/admin, writable only by bootstrapped/existing admin."
+    }
+  }
+}

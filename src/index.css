@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  /* Luxury Editorial Typography System */
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-editorial: "Playfair Display", Georgia, serif;
+  --font-sans: "Manrope", "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-ui: "DM Sans", "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Beige, Gold & Dusty Rose / Peach Rose Palette */
+  --color-champagne-cream: #F5E9D9;
+  --color-champagne-beige: #F1DFC9;
+  --color-peach-beige: #F0E2D1;
+  --color-antique-gold: #B69A50;
+  --color-dusty-rose: #C98791;
+  --color-peach-rose: #D9A0A3;
+  --color-light-dusty-rose: #E8C1C2;
+  --color-deep-dusty-rose: #AD707B;
+  --color-soft-rose-circle: #F3DADD;
+}
+
+@layer base {
+  html {
+    background-color: #F5E9D9;
+    color: #3B2923;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #F5E9D9;
+    color: #3B2923;
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  .font-editorial {
+    font-family: var(--font-editorial);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Smooth, zero-lag page entrance transition */
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-enter {
+  animation: pageFadeIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Custom sleek scrollbar for horizontal sliders */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

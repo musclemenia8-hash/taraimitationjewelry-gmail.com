@@ -1,0 +1,6 @@
+{
+  "name": "Tara Imitation Jewelry",
+  "description": "Luxury Indian artificial and imitation jewellery storefront for Tara Imitation Jewelry featuring Temple, Kundan, Polki, Rani Haar, Choker, Bangles, and AD collections with direct WhatsApp ordering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
